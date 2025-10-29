@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdf
+.env
+venv/
+.venv/
+env/
+.ollama/
+models/
+*.log
+.DS_Store
