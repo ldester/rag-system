@@ -15,12 +15,12 @@ class AnalisadorDiariosOficiais:
         """Configura o sistema de análise de Diários Oficiais"""
         print("📋 Inicializando analisador de Diários Oficiais...")
         
-        # 1. Carregar PDF do Diário Oficial
+        #Carregar PDF do Diário Oficial
         print("📄 Carregando Diário Oficial...")
         loader = PyPDFLoader(self.pdf_path)
         documents = loader.load()
         
-        # 2. Dividir texto mantendo estrutura de atos
+        #Dividir texto mantendo estrutura de atos
         text_splitter = RecursiveCharacterTextSplitter(
             chunk_size=1200,
             chunk_overlap=300  # Maior overlap para manter integridade dos atos
@@ -28,14 +28,14 @@ class AnalisadorDiariosOficiais:
         texts = text_splitter.split_documents(documents)
         print(f"✅ Documento dividido em {len(texts)} seções")
         
-        # 3. Criar embeddings
+        #Criar embeddings
         print("🔍 Criando representação vetorial...")
         embeddings = OllamaEmbeddings(model=self.model_name)
         
-        # 4. Criar banco de dados vetorial
+        #Criar banco de dados vetorial
         self.vectorstore = FAISS.from_documents(texts, embeddings)
         
-        # 5. Configurar modelo para análise jurídica
+        #Configurar modelo para análise jurídica
         self.llm = Ollama(
             model=self.model_name,
             temperature=0.1,  # Menos criatividade, mais precisão
@@ -48,11 +48,11 @@ class AnalisadorDiariosOficiais:
     def analisar(self, pergunta):
         """Analisa o Diário Oficial baseado na pergunta"""
         
-        # Buscar seções relevantes
+        #Buscar seções relevantes
         docs = self.vectorstore.similarity_search(pergunta, k=4)
         context = "\n\n---\n\n".join([doc.page_content for doc in docs])
         
-        # Prompt especializado para Diários Oficiais
+        #Prompt especializado para Diários Oficiais
         prompt = f"""
         VOCÊ É: Analista especializado em Diários Oficiais com expertise jurídico-administrativa
 
@@ -92,9 +92,9 @@ class AnalisadorDiariosOficiais:
         consulta = f"{tipo_ato} portaria decreto lei edital nomeação"
         return self.analisar(f"Liste todos os atos do tipo {tipo_ato} mencionados")
 
-# SISTEMA PRINCIPAL
+#SISTEMA PRINCIPAL
 if __name__ == "__main__":
-    # Configurar analisador
+    #Configurar analisador
     analisador = AnalisadorDiariosOficiais("dom-9134-16-10-2025.pdf")
     analisador.setup()
     
@@ -110,7 +110,7 @@ if __name__ == "__main__":
     print("\nDigite 'sair' para encerrar")
     print("-"*60)
     
-    # Loop de interação
+    #Loop de interação
     while True:
         pergunta_usuario = input("\n🎯 Sua consulta: ")
         
